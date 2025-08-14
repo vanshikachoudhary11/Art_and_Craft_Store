@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Art & Craft Store</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="logo">🎨 Art & Craft Store</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html">Cart 🛒</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Art and Craft Store</h1>
+    <p>Discover Handmade Treasures</p>
+    <p>Support local artisans and shop one-of-a-kind art and crafts</p>
+    <button onclick="window.location.href='products.html'">Shop Now</button>
+  </section>
+
+  <section id="categories" class="categories">
+    <h2>Categories</h2>
+    <div class="category-grid">
+      <a class="category" href="products.html?category=pottery">Pottery</a>
+      <a class="category" href="products.html?category=jewelry">Jewellery</a>
+      <a class="category" href="products.html?category=paintings">Paintings</a>
+      <a class="category" href="products.html?category=home-decor">Home Decor</a>
+    </div>
+  </section>
+
+  <section class="products">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="https://via.placeholder.com/150" alt="Handmade Mug"/>
+        <h3>Handmade Mug</h3>
+        <p>$25.00</p>
+        <button onclick='addToCart({name: "Handmade Mug", price: 25.00, image: "https://via.placeholder.com/150"})'>Add to Cart</button>
+      </div>
+      <div class="product-card">
+        <img src="https://via.placeholder.com/150" alt="Beaded Necklace"/>
+        <h3>Beaded Necklace</h3>
+        <p>$40.00</p>
+        <button onclick='addToCart({name: "Beaded Necklace", price: 40.00, image: "https://via.placeholder.com/150"})'>Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Art & Craft Store. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

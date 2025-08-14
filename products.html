@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products - Art & Craft Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="logo">🎨 Art & Craft Store</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html">Cart</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="product-page">
+    <h1 id="category-title">All Products</h1>
+    <div class="product-grid" id="filtered-products">
+      <!-- Products will be loaded here -->
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Art & Craft Store. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const allProducts = [
+      { name: "Clay Vase", price: 28.00, image: "https://via.placeholder.com/150", category: "pottery" },
+      { name: "Handmade Mug", price: 25.00, image: "https://via.placeholder.com/150", category: "pottery" },
+      { name: "Beaded Necklace", price: 40.00, image: "https://via.placeholder.com/150", category: "jewelry" },
+      { name: "Handmade Bracelet", price: 35.00, image: "https://via.placeholder.com/150", category: "jewelry" },
+      { name: "Landscape Painting", price: 60.00, image: "https://via.placeholder.com/150", category: "paintings" },
+      { name: "Abstract Art", price: 70.00, image: "https://via.placeholder.com/150", category: "paintings" },
+      { name: "Wall Hanging", price: 45.00, image: "https://via.placeholder.com/150", category: "home-decor" },
+      { name: "Decorative Lamp", price: 55.00, image: "https://via.placeholder.com/150", category: "home-decor" },
+    ];
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+
+    function addToCart(product) {
+      const cart = getCart();
+      cart.push(product);
+      saveCart(cart);
+      alert("Added to cart!");
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById("filtered-products");
+      container.innerHTML = "";
+
+      if (products.length === 0) {
+        container.innerHTML = "<p>No products found in this category.</p>";
+        return;
+      }
+
+      products.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" />
+          <h3>${p.name}</h3>
+          <p>$${p.price.toFixed(2)}</p>
+          <button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterByCategory() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const category = urlParams.get("category");
+
+      const title = document.getElementById("category-title");
+      if (category) {
+        const capitalized = category.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        title.textContent = `${capitalized}`;
+        const filtered = allProducts.filter(p => p.category === category);
+        renderProducts(filtered);
+      } else {
+        title.textContent = "All Products";
+        renderProducts(allProducts);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", filterByCategory);
+  </script>
+</body>
+</html>
